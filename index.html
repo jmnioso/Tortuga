@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tortuga, port des flibustiers</title>
+<meta name="claude:search" content="Ville de pirates en 3D réaliste à explorer à la première personne, façon FPS : port, navires à voiles, taverne, marché, plage et fort. On se promène au clavier, à la manette ou au doigt parmi une foule de marins, de marchandes et d’ivrognes qui marchent, boivent, dansent et se battent. Trois ambiances : jour, soir et nuit. Aussi appelée Tortuga ou île de la Tortue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="polices/polices.css">
+<style>
+:root{color-scheme:dark;--encre:#fdf3df;--or:#f0b95b;--mer:#0d2a2e;--rouge:#a8371f}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#17201f;color:var(--encre);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#vue{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="vue" tabindex="-1" aria-label="Vue de la ville"></canvas>
+<style>
+#menu{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:22px;padding:clamp(18px,4vw,56px);background:linear-gradient(0deg,rgba(9,22,24,.94) 0,rgba(9,22,24,.72) 46%,rgba(9,22,24,.05) 82%),linear-gradient(200deg,#f4b169 0,#c9683f 32%,#3f4a4c 62%,#0d2a2e 100%)}
+.pret #menu{background:linear-gradient(0deg,rgba(9,22,24,.94) 0,rgba(9,22,24,.72) 50%,rgba(9,22,24,.08) 90%)}
+#menu>header{margin-top:auto}h1{font:400 clamp(58px,13vw,148px)/.86 "IM Fell English SC",Georgia,serif;letter-spacing:-.01em;text-shadow:0 3px 30px rgba(30,10,0,.45)}
+.sous{font:italic 400 clamp(20px,2.6vw,28px)/1.25 "IM Fell English",Georgia,serif;max-width:32ch;margin-top:10px}
+#depart{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+#partir{background:var(--rouge);border:0;border-radius:3px;padding:13px 34px 15px;font:400 28px/1 "IM Fell English SC",Georgia,serif;cursor:pointer;min-height:56px}#partir:hover{background:#c24425}
+#charge{flex:1 1 240px;max-width:460px}#barre{height:5px;background:rgba(253,243,223,.22);overflow:hidden}#jauge{height:100%;background:var(--or);transform:scaleX(0);transform-origin:0 0}#etat{margin-top:7px}
+#touches{color:#e8dcc4;max-width:70ch}.t{display:none}.tactile .t{display:inline}.tactile .s{display:none}
+</style>
+<main id="menu">
+<header><h1>Tortuga</h1><p class="sous">Port des flibustiers. Le rhum est tiède, les navires sont à quai, et personne ne marche droit.</p></header>
+<div id="depart"><button id="partir" hidden>Débarquer</button><div id="charge"><div id="barre"><div id="jauge"></div></div><p id="etat" role="status">Chargement de la ville…</p></div>
+<p id="touches"><span class="s"><b>ZQSD</b> ou flèches pour marcher, <b>souris</b> pour regarder, <b>Maj</b> pour courir, <b>Espace</b> pour sauter, <b>E</b> pour parler ou boire, <b>Échap</b> pour ce menu. Une manette standard marche aussi.</span><span class="t">Pouce gauche pour marcher (à fond pour courir), pouce droit pour regarder. Les boutons à droite servent à parler, boire et sauter.</span></p></div>
+<style>
+#reglages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 34px;border-top:1px solid rgba(240,185,91,.45);padding-top:18px;max-width:1240px}
+#reglages h2{font:400 23px/1.1 "IM Fell English SC",Georgia,serif;color:var(--or);margin-bottom:7px}
+.ch{display:grid;gap:5px}.ch button{display:block;text-align:left;background:rgba(253,243,223,.07);border:1px solid transparent;border-radius:3px;padding:7px 11px;cursor:pointer;min-height:44px;line-height:1.3}.ch button:hover{background:rgba(253,243,223,.14)}.ch button[aria-pressed=true]{border-color:var(--or);background:rgba(240,185,91,.17)}.ch b{font-weight:700}.ch span{color:#d9ceb8;font-size:15.5px}
+.cu{margin-bottom:12px}.cu label{display:flex;justify-content:space-between;font-weight:700}.cu p{color:#d9ceb8;font-size:15.5px;line-height:1.35}.cu input{width:100%;height:32px;accent-color:var(--or);touch-action:pan-x}
+footer{font-size:14px;color:#bfb49e;max-width:95ch}
+</style>
+<section id="reglages">
+<div><h2>Heure</h2><div class="ch"><button data-o="heure" data-v="jour"><b>Jour</b> <span>Plein soleil et nuages, couleurs franches. Le plus clair pour explorer.</span></button><button data-o="heure" data-v="soir"><b>Soir</b> <span>Soleil bas, ombres longues, premières lanternes. L’ambiance prévue.</span></button><button data-o="heure" data-v="nuit"><b>Nuit</b> <span>Lune sur la mer, rues éclairées aux lanternes et aux fenêtres.</span></button></div></div>
+<div><h2>Image</h2><div class="ch"><button data-o="qualite" data-v="basse"><b>Légère</b> <span>Sans reflets ni halos. Pour téléphone ou ordinateur ancien.</span></button><button data-o="qualite" data-v="moyenne"><b>Équilibrée</b> <span>Reflets simples dans l’eau, ombres moyennes. Pour iPad récent.</span></button><button data-o="qualite" data-v="haute"><b>Belle</b> <span>Ombres fines, reflets nets, rayons de soleil. Pour Mac ou PC avec bonne carte graphique.</span></button></div></div>
+<div><h2>Confort</h2><div class="cu"><label for="foule">Habitants <output id="nfoule"></output></label><input id="foule" type="range" min="40" max="220" step="5"><p>Nombre de personnes dans la ville. Moins il y en a, plus c’est fluide. <button id="recharge" hidden onclick="location.reload()" style="background:none;border:0;padding:0;text-decoration:underline;color:var(--or);cursor:pointer">Recharger pour appliquer</button></p></div><div class="cu"><label for="sens">Vitesse du regard <output id="nsens"></output></label><input id="sens" type="range" min=".3" max="2.5" step=".1"><p>Plus la valeur est haute, plus la vue tourne vite.</p></div><div class="ch"><button data-o="son" data-v="true"><b>Son activé</b> <span>Mer, mouettes, foule et violon.</span></button><button data-o="son" data-v="false"><b>Son coupé</b> <span>Visite silencieuse.</span></button></div></div>
+</section>
+<footer>Navires, objets, ciels et textures : Poly Haven (CC0). Personnages : MakeHuman via Ara 3D (CC0), mouvements issus de la base CMU, mocap.cs.cmu.edu, créée avec le soutien de NSF EIA-0196217.</footer>
+</main>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none}#hud button{pointer-events:auto}
+#mire{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(253,243,223,.75);box-shadow:0 0 3px #000}
+#lieu{position:absolute;top:9%;left:0;right:0;text-align:center;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.75)}#lieu b{display:block;font:400 clamp(34px,5vw,58px)/1.05 "IM Fell English SC",Georgia,serif}#lieu.on{animation:li 4.6s ease both}@keyframes li{0%{opacity:0}14%,72%{opacity:1}100%{opacity:0}}
+#action{position:absolute;left:50%;top:56%;transform:translateX(-50%);background:rgba(9,22,24,.72);padding:6px 14px;border-radius:3px;white-space:nowrap}#action kbd{font:700 15px "Alegreya Sans";background:var(--or);color:#24170a;border-radius:3px;padding:1px 8px;margin-right:7px}.tactile #action kbd{display:none}
+#dit{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);max-width:min(88vw,600px);text-align:center;font:italic 22px/1.3 "IM Fell English",Georgia,serif;text-shadow:0 1px 9px #000,0 0 3px #000;opacity:0;transition:opacity .4s}#dit.on{opacity:1}
+.bulle{position:absolute;left:0;top:0;width:max-content;max-width:min(260px,70vw);background:rgba(250,240,216,.94);color:#2a1a0e;padding:7px 13px 8px;border-radius:12px 12px 12px 3px;font:400 18px/1.25 "IM Fell English",Georgia,serif;transition:opacity .25s;opacity:0}
+.rd{display:none;position:absolute;right:22px;width:74px;height:74px;border-radius:50%;border:2px solid rgba(253,243,223,.55);background:rgba(9,22,24,.42);font:400 17px/1 "IM Fell English SC",Georgia,serif}.tactile .rd{display:block}#ba{bottom:118px;opacity:.45}#ba.on{opacity:1;background:var(--rouge)}#bs{bottom:28px;right:92px}
+#bm{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;background:rgba(9,22,24,.5);border:0;border-radius:3px;cursor:pointer}
+#mj{display:none;position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid rgba(253,243,223,.4)}#mb{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:rgba(253,243,223,.45)}
+</style>
+<div id="hud" hidden><div id="mire"></div><div id="bulles"></div><div id="lieu"><b></b><span></span></div><p id="action" hidden><kbd>E</kbd><span id="atxt"></span></p><p id="dit" role="status"></p><button id="bm">Menu</button><button id="ba" class="rd">Agir</button><button id="bs" class="rd">Sauter</button><div id="mj"><div id="mb"></div></div></div>
+<script type="importmap">{"imports":{"three":"./bibliotheques/three/three.module.min.js","three/addons/":"./bibliotheques/three/addons/"}}</script>
+<script type="module" src="js/jeu.js"></script>
+</body></html>
